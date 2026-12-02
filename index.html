@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="استمع إلى محطات الراديو من دول العالم مباشرةً، واكتشف محطات جديدة واحفظ المفضلة لديك.">
+  <title>موجة — راديو العالم</title>
+  <link rel="preconnect" href="https://all.api.radio-browser.info">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="القائمة الرئيسية">
+      <a class="brand" href="#home" aria-label="موجة - الرئيسية">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 18h4l3-9 5 17 4-13 3 5h3"/></svg></span>
+        <span>مَوجَة<span class="brand-dot">.</span></span>
+      </a>
+      <p class="side-label">استكشف</p>
+      <nav class="main-nav">
+        <button class="nav-item active" data-view="discover"><span class="nav-icon">◉</span> اكتشف المحطات</button>
+        <button class="nav-item" data-view="favorites"><span class="nav-icon">♡</span> محطاتي المفضلة <span class="fav-count" id="favCount">0</span></button>
+      </nav>
+      <div class="sidebar-note">
+        <span class="note-icon">♫</span>
+        <p>أصوات العالم<br>بين يديك.</p>
+        <span class="note-caption">موسيقى وأخبار وثقافة، من كل مكان.</span>
+      </div>
+      <div class="sidebar-footer"><span class="live-dot"></span> آلاف المحطات حول العالم</div>
+    </aside>
+
+    <main class="main-content" id="home">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark"><svg viewBox="0 0 32 32"><path d="M5 18h4l3-9 5 17 4-13 3 5h3"/></svg></span> مَوجَة<span class="brand-dot">.</span></div>
+        <div class="topbar-caption"><span class="live-dot"></span> بث مباشر من العالم</div>
+        <a class="about-link" href="https://www.radio-browser.info/" target="_blank" rel="noreferrer">عن دليل المحطات ↗</a>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-line"></span> راديو بلا حدود</span>
+          <h1>العالم،<br><em>على موجتك.</em></h1>
+          <p>اكتشف محطات إذاعية ��ن كل دولة. اختر وجهتك، اضغط تشغيل، ودع العالم يصل إليك.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="globe">🌐</div>
+          <span class="float-tag tag-one">♫　موسيقى</span><span class="float-tag tag-two">●　مباشر</span>
+          <span class="sound-wave wave-one"></span><span class="sound-wave wave-two"></span>
+        </div>
+      </section>
+
+      <section class="browse-section" aria-labelledby="browseTitle">
+        <div class="section-heading">
+          <div><span class="eyebrow small-eyebrow">اختر ما تحب</span><h2 id="browseTitle">محطات تستحق الاستماع</h2></div>
+          <span class="station-total" id="stationTotal">— محطة</span>
+        </div>
+
+        <div class="filters">
+          <label class="country-wrap" for="countrySelect"><span class="filter-icon">◎</span>
+            <select id="countrySelect" aria-label="اختر الدولة"><option value="">جارٍ تحميل الدول...</option></select>
+            <span class="select-chevron">⌄</span>
+          </label>
+          <label class="search-wrap" for="searchInput"><span class="search-icon" aria-hidden="true"></span>
+            <input id="searchInput" type="search" placeholder="ابحث عن محطة أو نوع موسيقى..." autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+        </div>
+
+        <div class="chips" id="quickCountries" aria-label="دول شائعة"></div>
+        <div class="list-heading"><h3 id="listTitle">محطات من حول العالم</h3><span id="resultCount"></span></div>
+        <div class="station-list" id="stationList" aria-live="polite"></div>
+        <button class="load-more hidden" id="loadMore">عرض المزيد من المحطات <span>↓</span></button>
+        <div class="attribution">بيانات المحطات مقدّمة من <a href="https://www.radio-browser.info/" target="_blank" rel="noreferrer">Radio Browser</a>.</div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="player" id="player">
+    <div class="player-station" id="playerStation">
+      <div class="player-art" id="playerArt">♫</div>
+      <div class="player-meta"><strong id="playerName">اختر محطة للبدء</strong><span id="playerCountry">آلاف الأصوات بانتظارك</span></div>
+      <button class="player-favorite" id="playerFavorite" aria-label="إضافة إلى المفضلة" title="إضافة إلى المفضلة">♡</button>
+    </div>
+    <div class="player-controls">
+      <button class="play-button" id="playButton" aria-label="تشغيل" disabled><span id="playIcon">▶</span></button>
+      <div class="play-status"><span id="playStatus">جاهز للاستماع</span><div class="equalizer" id="equalizer"><i></i><i></i><i></i><i></i><i></i></div></div>
+    </div>
+    <div class="player-volume"><span>−</span><input id="volumeControl" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="مستوى الصوت"><span>＋</span></div>
+    <audio id="audio" preload="none"></audio>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
